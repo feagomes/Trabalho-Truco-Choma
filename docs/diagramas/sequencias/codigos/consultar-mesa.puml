@@ -1,0 +1,27 @@
+@startuml
+hide footbox
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam ArrowColor #266052
+skinparam NoteBackgroundColor #EAF5EF
+skinparam NoteBorderColor #58927E
+title Consulta da mesa e do resultado | UC-006
+actor Jogador as J
+participant Navegador as W
+participant "API de salas" as API
+
+J -> W: Abre a mesa ou recarrega a aba
+W -> W: Recupera código e token da aba
+loop Durante o lobby e a partida
+    W -> API: GET /rooms/:code com token
+    alt Sessão válida
+        API --> W: Placar, mesa e mão privada da sessão
+        W --> J: Exibe o estado. Se acabou, mostra o resultado.
+    else Sessão ou sala indisponível
+        API --> W: Erro de sessão ou sala
+        W --> J: Volta à entrada e explica o erro
+    end
+end
+@enduml
