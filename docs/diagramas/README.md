@@ -8,4 +8,3 @@
 | [Pedir e responder ao truco](sequencias/pedir-truco.pdf) | UC-005 | [Fonte](sequencias/codigos/pedir-truco.puml) |
 | [Consultar mesa e resultado](sequencias/consultar-mesa.pdf) | UC-006 | [Fonte](sequencias/codigos/consultar-mesa.puml) |
 
-Os arquivos .puml podem ser exportados pelo [PlantUML](https://plantuml.com/).
