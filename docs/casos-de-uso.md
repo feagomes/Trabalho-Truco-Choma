@@ -107,3 +107,22 @@
 3. A tela mostra lobby, mesa ou resultado de acordo com o status.
 
 **Fluxos de exceção.** Sala indisponível ou sessão inválida leva à tela de entrada com uma mensagem explicativa.
+
+## UC-007 · Treinar sozinho
+
+**Ator principal.** Jogador.
+
+**Pré-condições.** O jogador está na tela de entrada.
+
+**Pós-condições.** O treino está concluído e o jogador pode voltar à tela de entrada.
+
+**Gatilho.** O jogador seleciona Treinar sozinho.
+
+**Fluxo principal**
+
+1. O servidor cria uma sessão de treino com um jogador, distribui três cartas e revela a vira.
+2. O navegador guarda a sessão da aba e abre a mesa de treino.
+3. O jogador seleciona uma carta por vez. O servidor coloca cada carta na mesa e mantém o turno com o jogador enquanto houver cartas na mão.
+4. Após a terceira carta, o sistema exibe Treino concluído e a opção Voltar à entrada. A mão termina sem pontuação.
+
+**Fluxos de exceção.** Se a versão da mesa estiver desatualizada, a interface atualiza o estado e libera a escolha após receber a versão atual. Se a sessão estiver inválida ou a sala de treino deixar de existir, o jogador volta à entrada com uma mensagem explicativa.
